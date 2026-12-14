@@ -1,18 +1,18 @@
-// --- CONFIGURATION: ADD YOUR WORDS HERE ---
-const wordList = ["ВОДОРОД", "ХЕЛИЙ", "ЛИТИЙ", "БЕРИЛИЙ", "БОР", "ВЪГЛЕРОД", "АЗОТ", "КИСЛОРОД", "ФЛУОР", "НЕОН", 
-  "НАТРИЙ", "МАГНЕЗИЙ", "АЛУМИНИЙ", "СИЛИЦИЙ", "ФОСФОР", "СЯРА", "ХЛОР", "АРГОН", "КАЛИЙ", "КАЛЦИЙ", 
-  "СКАНДИЙ", "ТИТАН", "ВАНАДИЙ", "ХРОМ", "МАНГАН", "ЖЕЛЯЗО", "КОБАЛТ", "НИКЕЛ", "МЕД", "ЦИНК", 
-  "ГАЛИЙ", "ГЕРМАНИЙ", "АРСЕН", "СЕЛЕН", "БРОМ", "КРИПТОН", "РУБИДИЙ", "СТРОНЦИЙ", "ИТРИЙ", "ЦИРКОНИЙ", 
-  "НИОБИЙ", "МОЛИБДЕН", "ТЕХНЕЦИЙ", "РУТЕНИЙ", "РОДИЙ", "ПАЛАДИЙ", "СРЕБРО", "КАДМИЙ", "ИНДИЙ", "КАЛАЙ", 
-  "АНТИМОН", "ТЕЛУР", "ЙОД", "КСЕНОН", "ЦЕЗИЙ", "БАРИЙ", "ЛАНТАН", "ЦЕРИЙ", "ПРАЗЕОДИМ", "НЕОДИМ", 
-  "ПРОМЕТИЙ", "САМАРИЙ", "ЕВРОПИЙ", "ГАДОЛИНИЙ", "ТЕРБИЙ", "ДИСПРОЗИЙ", "ХОЛМИЙ", "ЕРБИЙ", "ТУЛИЙ", "ИТЕРБИЙ", 
-  "ЛУТЕЦИЙ", "ХАФНИЙ", "ТАНТАЛ", "ВОЛФРАМ", "РЕНИЙ", "ОСМИЙ", "ИРИДИЙ", "ПЛАТИНА", "ЗЛАТО", "ЖИВАК", 
-  "ТАЛИЙ", "ОЛОВО", "ВИСМУТ", "ПОЛОНИЙ", "АСТАТ", "РАДОН", "ФРАНЦИЙ", "РАДИЙ", "АКТИНИЙ", "ТОРИЙ", 
+const wordList = [
+  "ВОДОРОД", "ХЕЛИЙ", "ЛИТИЙ", "БЕРИЛИЙ", "БОР", "ВЪГЛЕРОД", "АЗОТ", "КИСЛОРОД", "ФЛУОР", "НЕОН",
+  "НАТРИЙ", "МАГНЕЗИЙ", "АЛУМИНИЙ", "СИЛИЦИЙ", "ФОСФОР", "СЯРА", "ХЛОР", "АРГОН", "КАЛИЙ", "КАЛЦИЙ",
+  "СКАНДИЙ", "ТИТАН", "ВАНАДИЙ", "ХРОМ", "МАНГАН", "ЖЕЛЯЗО", "КОБАЛТ", "НИКЕЛ", "МЕД", "ЦИНК",
+  "ГАЛИЙ", "ГЕРМАНИЙ", "АРСЕН", "СЕЛЕН", "БРОМ", "КРИПТОН", "РУБИДИЙ", "СТРОНЦИЙ", "ИТРИЙ", "ЦИРКОНИЙ",
+  "НИОБИЙ", "МОЛИБДЕН", "ТЕХНЕЦИЙ", "РУТЕНИЙ", "РОДИЙ", "ПАЛАДИЙ", "СРЕБРО", "КАДМИЙ", "ИНДИЙ", "КАЛАЙ",
+  "АНТИМОН", "ТЕЛУР", "ЙОД", "КСЕНОН", "ЦЕЗИЙ", "БАРИЙ", "ЛАНТАН", "ЦЕРИЙ", "ПРАЗЕОДИМ", "НЕОДИМ",
+  "ПРОМЕТИЙ", "САМАРИЙ", "ЕВРОПИЙ", "ГАДОЛИНИЙ", "ТЕРБИЙ", "ДИСПРОЗИЙ", "ХОЛМИЙ", "ЕРБИЙ", "ТУЛИЙ", "ИТЕРБИЙ",
+  "ЛУТЕЦИЙ", "ХАФНИЙ", "ТАНТАЛ", "ВОЛФРАМ", "РЕНИЙ", "ОСМИЙ", "ИРИДИЙ", "ПЛАТИНА", "ЗЛАТО", "ЖИВАК",
+  "ТАЛИЙ", "ОЛОВО", "ВИСМУТ", "ПОЛОНИЙ", "АСТАТ", "РАДОН", "ФРАНЦИЙ", "РАДИЙ", "АКТИНИЙ", "ТОРИЙ",
   "ПРОТАКТИНИЙ", "УРАН", "НЕПТУНИЙ", "ПЛУТОНИЙ", "АМЕРИЦИЙ", "КЮРИЙ", "БЕРКЛИЙ", "КАЛИФОРНИЙ", "АЙНЩАЙНИЙ", "ФЕРМИЙ",
 
   // Органични съединения и групи
-  "МЕТАН", "ЕТАН", "ПРОПАН", "БУТАН", "ПЕНТАН", "ХЕКСАН", "ХЕПТАН", "ОКТАН", "НОНАН", "ДЕКАН", 
-  "ЕТИЛЕН", "АЦЕТИЛЕН", "БЕНЗЕН", "ТОЛУЕН", "КСИЛЕН", "ФЕНОЛ", "АНИЛИН", "ЕТАНОЛ", "МЕТАНОЛ", "АЦЕТОН", 
+  "МЕТАН", "ЕТАН", "ПРОПАН", "БУТАН", "ПЕНТАН", "ХЕКСАН", "ХЕПТАН", "ОКТАН", "НОНАН", "ДЕКАН",
+  "ЕТИЛЕН", "АЦЕТИЛЕН", "БЕНЗЕН", "ТОЛУЕН", "КСИЛЕН", "ФЕНОЛ", "АНИЛИН", "ЕТАНОЛ", "МЕТАНОЛ", "АЦЕТОН",
   "ГЛИЦЕРИН", "ЕТЕР", "ЕСТЕР", "АЛДЕХИД", "КЕТОН", "КИСЕЛИНА", "АМИД", "АМИН", "НИТРИЛ", "ТИОЛ",
   "ГЛЮКОЗА", "ФРУКТОЗА", "ЗАХАРОЗА", "ЛАКТОЗА", "МАЛТОЗА", "НИШЕСТЕ", "ЦЕЛУЛОЗА", "ГЛИКОГЕН", "ХИТИН", "ЛИПИД",
   "ПРОТЕИН", "АМИНОКИСЕЛИНА", "ПЕПТИД", "ЕНЗИМ", "ХОРМОН", "ВИТАМИН", "НУКЛЕОТИД", "ДНК", "РНК", "АТФ",
@@ -33,140 +33,154 @@ const wordList = ["ВОДОРОД", "ХЕЛИЙ", "ЛИТИЙ", "БЕРИЛИЙ"
   "СПЛАВ", "СТОМАНА", "БРОНЗ", "МЕСИНГ", "АМАЛГАМА", "НЕФТ", "БЕНЗИН", "КЕРОСИН", "ПАРАФИН", "БИТУМ",
   "САПУН", "ДЕТЕРГЕНТ", "ПОЛИМЕР", "ПЛАСТМАСА", "КАУЧУК", "ТЕФЛОН", "НАЙЛОН", "КЕВЛАР", "КОЛОФОН", "БАЛСАМ",
 
-  // Учени (за по-трудно)
-  "МЕНДЕЛЕЕВ", "ЛАВОАЗИЕ", "ДАЛТОН", "РЪДЪРФОРД", "БОР", "КЮРИ", "АВОГАДРО", "ЛЕ ШАТЕЛИЕ", "ПАУЛИ", "ХАЙЗЕНБЕРГ"];
+  // Учени
+  "МЕНДЕЛЕЕВ", "ЛАВОАЗИЕ", "ДАЛТОН", "РЪДЪРФОРД", "БОР", "КЮРИ", "АВОГАДРО", "ЛЕ ШАТЕЛИЕ", "ПАУЛИ", "ХАЙЗЕНБЕРГ",
+
+  // Нови думи за портфолио версията
+  "СТЕХИОМЕТРИЯ", "ЕЛЕКТРОЛИТ", "КАТИОН", "АНИОН", "КОВАЛЕНТНА", "ЙОННА", "ВОДОРОДНА", "РЕДОКС", "АКТИВАЦИЯ", "РАВНОВЕСИЕ",
+  "БУФЕР", "КОМПЛЕКС", "ЛИГАНД", "ХЕЛАТ", "СОЛВАТАЦИЯ", "ПИРОЛИЗА", "КРЕКИНГ", "РИФОРМИНГ", "ФРАКЦИЯ", "АЗЕОТРОП",
+  "МОНОМЕР", "КОПОЛИМЕР", "ВУЛКАНИЗАЦИЯ", "САПОНИФИКАЦИЯ", "ЕСТЕРИФИКАЦИЯ", "НИТРИРАНЕ", "СУЛФИРАНЕ", "ХАЛОГЕНИРАНЕ", "ХИДРИРАНЕ", "ДЕХИДРИРАНЕ",
+  "ПАРАДЕХИД", "ЦИКЛОХЕКСАН", "НАФТАЛИН", "АНТРАЦЕН", "ПИРИДИН", "ПИРОЛ", "ФУРАН", "ТИОФЕН", "КАРБОКСИЛ", "ХИДРОКСИЛ"
+];
+
+const hangmanParts = ['g-base', 'g-pole', 'g-beam', 'g-rope', 'head', 'body', 'l-arm', 'r-arm', 'l-leg', 'r-leg'];
+const maxMistakes = hangmanParts.length;
+const alphabet = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ".split("");
 
 let selectedWord = "";
-let guessedLetters = [];
+let guessedLetters = new Set();
 let mistakes = 0;
-const maxMistakes = 11;
-const hangmanParts = ['g-base', 'g-pole', 'g-beam', 'g-rope', 'head', 'body', 'l-arm', 'r-arm', 'l-leg', 'r-leg'];
+let isGameFinished = false;
 
 const wordDisplay = document.getElementById('word-display');
 const keyboard = document.getElementById('keyboard');
-const alphabet = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ".split("");
+const keyButtons = new Map();
 
 function initGame() {
-    // Pick random word
-    selectedWord = wordList[Math.floor(Math.random() * wordList.length)].toUpperCase();
-    guessedLetters = [];
+    const rawWord = wordList[Math.floor(Math.random() * wordList.length)].toUpperCase();
+    selectedWord = rawWord.replace(/[^А-Я]/g, "");
+    guessedLetters = new Set();
     mistakes = 0;
+    isGameFinished = false;
+    keyButtons.clear();
 
-    // Reset Hangman
-    document.querySelectorAll('.part').forEach(p => p.classList.remove('show'));
+    document.getElementById('game-modal').classList.remove('open');
+    document.querySelectorAll('.part').forEach((p) => p.classList.remove('show'));
 
-    // Create Word Slots
     wordDisplay.innerHTML = "";
     selectedWord.split("").forEach(() => {
         const slot = document.createElement('div');
         slot.className = 'letter-slot';
-        slot.innerHTML = `<span class="letter-text"></span><div class="underline"></div>`;
+
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'letter-text';
+
+        const underline = document.createElement('div');
+        underline.className = 'underline';
+
+        slot.appendChild(letterSpan);
+        slot.appendChild(underline);
         wordDisplay.appendChild(slot);
     });
 
-    // Create Keyboard
     keyboard.innerHTML = "";
-    alphabet.forEach(letter => {
+    alphabet.forEach((letter) => {
         const btn = document.createElement('button');
-        btn.innerText = letter;
+        btn.type = 'button';
+        btn.textContent = letter;
         btn.className = 'key';
-        btn.onclick = () => handleGuess(letter, btn);
+        btn.addEventListener('click', () => handleGuess(letter));
         keyboard.appendChild(btn);
+        keyButtons.set(letter, btn);
     });
 }
 
-function handleGuess(letter, button) {
-    if (guessedLetters.includes(letter)) return;
-    guessedLetters.push(letter);
+function handleGuess(letter) {
+    if (isGameFinished || guessedLetters.has(letter) || !alphabet.includes(letter)) return;
+    guessedLetters.add(letter);
+
+    const button = keyButtons.get(letter);
+    if (button) {
+        button.disabled = true;
+    }
 
     if (selectedWord.includes(letter)) {
-        // Correct Guess
-        button.classList.add('correct');
+        if (button) button.classList.add('correct');
         updateWordDisplay(letter);
         checkWin();
     } else {
-        // Wrong Guess
-        button.classList.add('wrong');
+        if (button) button.classList.add('wrong');
         showNextPart();
         mistakes++;
-        if (mistakes === maxMistakes) endGame(false);
+        if (mistakes >= maxMistakes) {
+            isGameFinished = true;
+            setTimeout(() => showEndGameModal(false), 450);
+        }
     }
 }
 
 function updateWordDisplay(letter) {
     const slots = document.querySelectorAll('.letter-text');
     selectedWord.split("").forEach((char, index) => {
-        if (char === letter) {
-            slots[index].innerText = char;
+        if (char === letter && slots[index]) {
+            slots[index].textContent = char;
             slots[index].classList.add('visible');
         }
     });
 }
 
 function showNextPart() {
-    // Only try to draw if we haven't run out of parts in the array
     if (mistakes < hangmanParts.length) {
-        const partId = hangmanParts[mistakes];
-        document.getElementById(partId).classList.add('show');
+        const partEl = document.getElementById(hangmanParts[mistakes]);
+        if (partEl) partEl.classList.add('show');
     }
 }
-
-
-document.addEventListener('DOMContentLoaded', () => {
-    const cells = Array.from(document.querySelectorAll('.cell'));
-
-    cells.forEach((cell, index) => {
-        // 1. Auto-move forward on typing
-        cell.addEventListener('input', (e) => {
-            if (e.target.value.length === 1 && index < cells.length - 1) {
-                cells[index + 1].focus();
-            }
-        });
-
-        cell.addEventListener('keydown', (e) => {
-            // 2. Backspace: If empty, go back and clear the previous cell
-            if (e.key === 'Backspace') {
-                if (cell.value === '' && index > 0) {
-                    e.preventDefault();
-                    cells[index - 1].focus();
-                    cells[index - 1].value = '';
-                }
-            }
-
-            // 3. Enter: Move to the next rectangle
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                if (index < cells.length - 1) {
-                    cells[index + 1].focus();
-                }
-            }
-        });
-    });
-});
 
 function showEndGameModal(won) {
     const modal = document.getElementById('game-modal');
     const title = document.getElementById('modal-title');
     const message = document.getElementById('modal-message');
 
-    modal.style.display = 'flex';
-    title.innerText = won ? "ПОБЕДА! 🏆" : "КРАЙ НА ИГРАТА!";
-    message.innerText = won ? `Познахте думата: ${selectedWord}` : `Бесеницата е готова. Думата беше: ${selectedWord}`;
+    title.textContent = won ? "ПОБЕДА!" : "КРАЙ НА ИГРАТА!";
+    message.textContent = won
+        ? `Познахте думата: ${selectedWord}`
+        : `Думата беше: ${selectedWord}`;
+    modal.classList.add('open');
 }
 
-// Обновете съществуващите функции:
 function checkWin() {
     const visibleLetters = document.querySelectorAll('.letter-text.visible').length;
-    if (visibleLetters === selectedWord.length) {
-        setTimeout(() => showEndGameModal(true), 500);
+    if (visibleLetters === selectedWord.length && selectedWord.length > 0) {
+        isGameFinished = true;
+        setTimeout(() => showEndGameModal(true), 450);
     }
 }
 
-function endGame(won) {
-    if (!won) {
-        setTimeout(() => showEndGameModal(false), 500);
+// Physical keyboard support (Cyrillic)
+document.addEventListener('keydown', (e) => {
+    const infoModal = document.getElementById('info-modal');
+    if (infoModal.classList.contains('open')) {
+        if (e.key === 'Escape') infoModal.classList.remove('open');
+        return;
     }
-}
 
-// Start
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const upperKey = e.key.toUpperCase();
+    if (alphabet.includes(upperKey)) {
+        e.preventDefault();
+        handleGuess(upperKey);
+    }
+});
+
+// Info & Replay listeners
+document.getElementById('info-btn').addEventListener('click', () => {
+    document.getElementById('info-modal').classList.add('open');
+});
+
+document.getElementById('close-info-btn').addEventListener('click', () => {
+    document.getElementById('info-modal').classList.remove('open');
+});
+
+document.getElementById('replay-btn').addEventListener('click', initGame);
+
 initGame();

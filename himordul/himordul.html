@@ -9,32 +9,45 @@
 </head>
 <body>
 
-    <a href="index.html" class="back-button">
-        <img src="images/glyphs_arrow-bold.svg" alt="Назад">
-    </a>
+    <span class="corner-credit">made by alkeu0</span>
 
     <main class="game-container">
         <section class="top-section">
             <div class="word-info">
-                <h1 class="game-title">ХИМОРДЪЛ</h1>
+                <div class="title-row">
+                    <a href="index.html" class="back-button" aria-label="Назад към началото">
+                        <img src="images/glyphs_arrow-bold.svg" alt="Назад">
+                    </a>
+                    <h1 class="game-title">ХИМОРДЪЛ</h1>
+                    <button type="button" id="info-btn" class="info-btn" aria-label="Информация за играта">i</button>
+                </div>
                 <div id="board" class="wordle-board"></div>
             </div>
-            <div id="message-container" class="message-container"></div>
+            <div id="message-container" class="message-container" aria-live="polite"></div>
         </section>
 
         <section class="keyboard-section">
-            <div id="keyboard" class="keyboard">
-                </div>
+            <div id="keyboard" class="keyboard"></div>
         </section>
 
-        <div id="game-modal" class="modal">
+        <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+            <div class="modal-content">
+                <h2 id="info-title">Правила: Химордъл</h2>
+                <p class="info-text">Познай химичната дума от 5 букви за 6 опита. Зелено = точна буква и място, жълто = буквата я има на друго място, сиво = няма я в думата.</p>
+                <div class="modal-buttons">
+                    <button type="button" id="close-info-btn" class="modal-btn repeat-btn">Разбрах</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-modal" class="modal" role="dialog" aria-modal="true">
             <div class="modal-content">
                 <h2 id="modal-title">Край на играта!</h2>
                 <p id="modal-message"></p>
-                    <div class="modal-buttons">
-                        <button onclick="location.reload()" class="modal-btn repeat-btn">Играй пак</button>
-                        <a href="index.html" class="modal-btn home-btn">Друга игра</a>
-                    </div>
+                <div class="modal-buttons">
+                    <button type="button" id="replay-btn" class="modal-btn repeat-btn">Играй пак</button>
+                    <a href="index.html" class="modal-btn home-btn">Друга игра</a>
+                </div>
             </div>
         </div>
     </main>

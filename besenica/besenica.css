@@ -1,13 +1,18 @@
 :root {
-    --bg-color: #F9FBFF;
+    --bg-color: #F7F9FC;
     --light-blue: #CADBFF;
-    --dark: #070707;
+    --dark: #141416;
+    --muted: #4A4F5A;
     --green: #17C900;
     --red: #FF4242;
     --font-main: 'Dela Gothic One', cursive;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 body {
     background: var(--bg-color);
@@ -16,32 +21,92 @@ body {
     min-height: 100vh;
 }
 
+.corner-credit {
+    position: fixed;
+    bottom: 10px;
+    right: 14px;
+    z-index: 900;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    color: var(--dark);
+    background: rgba(247, 249, 252, 0.92);
+    border: 1px solid rgba(20, 20, 22, 0.14);
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
 .game-container {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100vh;
 }
 
-/* Back Button styling */
-.back-button {
-    position: absolute;
-    padding: 10px 20px;
-}
-
-/* Top Layout */
 .top-section {
     flex: 1;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 40px 10%;
-    gap: 20px;
+    padding: 36px 8%;
+    gap: 32px;
+}
+
+.word-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-button:hover {
+    background-color: var(--light-blue);
+    transform: translateX(-2px);
+}
+
+.game-title {
+    font-size: clamp(24px, 3.5vw, 38px);
+    line-height: 1.1;
+}
+
+.info-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--dark);
+    background: var(--light-blue);
+    color: var(--dark);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+}
+
+.info-btn:hover {
+    transform: scale(1.06);
 }
 
 .word-display {
     display: flex;
-    gap: 15px;
-    margin-top: 50px;
+    gap: 14px;
+    margin-top: 8px;
     flex-wrap: wrap;
 }
 
@@ -49,122 +114,154 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 60px;
+    width: 54px;
 }
 
 .letter-text {
-    font-size: 48px;
-    height: 60px;
-    visibility: hidden; /* Shown when guessed */
+    font-size: 42px;
+    height: 54px;
+    line-height: 54px;
+    visibility: hidden;
 }
 
-.letter-text.visible { visibility: visible; }
+.letter-text.visible {
+    visibility: visible;
+}
 
 .underline {
     width: 100%;
     height: 4px;
     background: var(--dark);
+    border-radius: 2px;
 }
 
 .hangman-svg {
-    width: 350px;
+    width: 300px;
+    max-width: 100%;
     height: auto;
 }
 
-.part { display: none; }
-.part.show { display: block; }
+.part {
+    display: none;
+}
 
-/* Keyboard Layout */
+.part.show {
+    display: block;
+}
+
 .keyboard-section {
     background: var(--light-blue);
-    padding: 40px 5%;
+    padding: 32px 5% 44px;
     display: flex;
     justify-content: center;
 }
 
 .keyboard {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
     gap: 10px;
     width: 100%;
     max-width: 900px;
 }
 
 .key {
-    background: white;
+    background: var(--bg-color);
+    color: var(--dark);
     border: none;
-    border-radius: 5px;
-    height: 60px;
+    border-radius: 6px;
+    height: 56px;
     font-family: var(--font-main);
-    font-size: 24px;
+    font-size: 22px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
-.key.correct { background: var(--green); color: white; cursor: default; }
-.key.wrong { background: var(--red); color: white; cursor: default; }
+.key:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
 
-/* Modal Styles */
+.key:disabled {
+    cursor: default;
+}
+
+.key.correct {
+    background: var(--green);
+    color: var(--bg-color);
+}
+
+.key.wrong {
+    background: var(--red);
+    color: var(--bg-color);
+}
+
 .modal {
-    display: none; /* Скрит по подразбиране */
+    display: none;
     position: fixed;
     z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.6);
+    inset: 0;
+    background-color: rgba(20, 20, 22, 0.6);
     backdrop-filter: blur(5px);
     align-items: center;
     justify-content: center;
+    padding: 16px;
+}
+
+.modal.open {
+    display: flex;
 }
 
 .modal-content {
-    background-color: white;
-    padding: 40px;
+    background-color: var(--bg-color);
+    padding: 36px;
     border-radius: 20px;
     text-align: center;
-    max-width: 400px;
-    width: 80%;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 32px rgba(20, 20, 22, 0.25);
     font-family: var(--font-main);
 }
 
 .modal-content h2 {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     color: var(--dark);
+    font-size: 22px;
 }
 
 .modal-content p {
-    margin-bottom: 30px;
-    font-size: 18px;
-    color: var(--absent);
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.modal-content p.info-text {
+    font-family: system-ui, -apple-system, sans-serif;
 }
 
 .modal-buttons {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
 }
 
 .modal-btn {
-    padding: 15px 25px;
+    padding: 14px 22px;
     border: none;
     border-radius: 10px;
     font-family: var(--font-main);
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.2s;
+    transition: transform 0.2s ease;
 }
 
 .modal-btn:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 
 .repeat-btn {
     background-color: var(--green);
-    color: white;
+    color: var(--bg-color);
 }
 
 .home-btn {
@@ -172,9 +269,39 @@ body {
     color: var(--dark);
 }
 
-/* Responsive Mobile */
 @media (max-width: 768px) {
-    .top-section { flex-direction: column-reverse; text-align: center; gap: 10px;}
-    .letter-slot { width: 40px; }
-    .letter-text { font-size: 32px; }
+    .top-section {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 24px 16px;
+        gap: 20px;
+    }
+
+    .title-row {
+        justify-content: center;
+    }
+
+    .word-display {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .letter-slot {
+        width: 38px;
+    }
+
+    .letter-text {
+        font-size: 30px;
+        height: 40px;
+        line-height: 40px;
+    }
+
+    .hangman-svg {
+        width: 210px;
+    }
+
+    .key {
+        height: 46px;
+        font-size: 18px;
+    }
 }

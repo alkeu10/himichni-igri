@@ -9,139 +9,160 @@
 </head>
 <body>
 
+<span class="corner-credit">made by alkeu0</span>
+
 <div class="main-container">
-    <!-- SVG Back Button -->
-    <a href="index.html" class="back-button">
-        <img src="images/glyphs_arrow-bold.svg" alt="Назад">
-    </a>
-
     <div class="content-wrapper">
-    <div class="title">КРЪСТОСЛОВИЦА</div>
-    
-    <div class="game-flex">
-        <div class="grid-layout">
-            <!-- Col 1 (М): active at 0, 7 below = 8 total -->
-            <div class="column" data-col="0">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-            </div>
-            <!-- Col 2 (Е): 1 above + active + 7 below = 9 total, active at 1 -->
-            <div class="column offset-1" data-col="1">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-            </div>
-            <!-- Col 3 (Н): 2 above + active + 6 below = 9 total, active at 2 -->
-            <div class="column offset-2" data-col="2">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-            </div>
-
-            <div class="column offset-2" data-col="0">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell active">
-            </div>
-            <!-- Col 4 (Д): 3 above + active + 6 below = 10 total, active at 3 -->
-            <div class="column offset-3" data-col="3">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-            </div>
-            <!-- Col 5 (Е): active at 0, 7 below = 8 total -->
-            <div class="column offset-4" data-col="4">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-            </div>
-            <!-- Col 6 (Л): active at 0, 7 below = 8 total -->
-            <div class="column offset-5" data-col="5">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-            </div>
-            <!-- Col 7 (Е): active at 0, 5 below = 6 total -->
-            <div class="column offset-6" data-col="6">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-            </div>
-            <!-- Col 9 (В): active at 0, 5 below = 6 total -->
-            <div class="column" data-col="8">
-                <input type="text" maxlength="1" class="cell active">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-                <input type="text" maxlength="1" class="cell">
-            </div>
+        <div class="title-row">
+            <a href="index.html" class="back-button" aria-label="Назад към началото">
+                <img src="images/glyphs_arrow-bold.svg" alt="Назад">
+            </a>
+            <h1 class="title">КРЪСТОСЛОВИЦА</h1>
+            <button type="button" id="info-btn" class="info-btn" aria-label="Информация за играта">i</button>
         </div>
 
-        <div class="clues-text">
-            <span class="clue-header">Вертикално:<br/></span>
-            <span class="clue-body">
-                1. Най-простият алкан.<br/>
-                2. Природни полимери изградени от алфа аминокиселини.<br/>
-                3. Общото наименование на солите на висшите мастни киселини.<br/>
-                4. Съединение на елемент с кислород.<br/>
-                5. Процес на свързване на мономери в макромолекула.<br/>
-                6. Органични съединения съдържащи група -OH.<br/>
-                7. Продукт на взаимодействието между алкохол и киселина.<br/>
-                8. Тривалентен алкохол част на всички естествени мазнини.<br/>
-                9. Първият елемент от химичната таблица.
-            </span>
-            <div class="check-container">
-                <button id="check-button" class="check-btn">Провери отговорите</button>
+        <div class="game-flex">
+            <div class="grid-layout">
+                <!-- 1. МЕТАН (М) -->
+                <div class="column" data-col="0">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 1, буква 1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 1, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 1, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 1, буква 4">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 1, буква 5">
+                </div>
+
+                <!-- 2. БЕЛТЪЦИ (Е) -->
+                <div class="column offset-1" data-col="1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 2, буква 1">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 2, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 2, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 2, буква 4">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 2, буква 5">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 2, буква 6">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 2, буква 7">
+                </div>
+
+                <!-- 3. САПУНИ (Н) -->
+                <div class="column offset-2" data-col="2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 3, буква 1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 3, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 3, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 3, буква 4">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 3, буква 5">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 3, буква 6">
+                </div>
+
+                <!-- 4. ОКСИД (Д) -->
+                <div class="column offset-2" data-col="3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 4, буква 1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 4, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 4, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 4, буква 4">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 4, буква 5">
+                </div>
+
+                <!-- 5. ПОЛИМЕРИЗАЦИЯ (Е) -->
+                <div class="column offset-3" data-col="4">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 4">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 5">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 5, буква 6">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 7">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 8">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 9">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 10">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 11">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 12">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 5, буква 13">
+                </div>
+
+                <!-- 6. АЛКОХОЛИ (Л) -->
+                <div class="column offset-4" data-col="5">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 6, буква 1">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 6, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 6, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 6, буква 4">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 6, буква 5">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 6, буква 6">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 6, буква 7">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 6, буква 8">
+                </div>
+
+                <!-- 7. ЕСТЕР (Е) -->
+                <div class="column offset-5" data-col="6">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 7, буква 1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 7, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 7, буква 3">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 7, буква 4">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 7, буква 5">
+                </div>
+
+                <!-- 8. ГЛИЦЕРОЛ (Е) -->
+                <div class="column offset-6" data-col="7">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 8, буква 1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 8, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 8, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 8, буква 4">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 8, буква 5">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 8, буква 6">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 8, буква 7">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 8, буква 8">
+                </div>
+
+                <!-- 9. ВОДОРОД (В) -->
+                <div class="column" data-col="8">
+                    <input type="text" maxlength="1" class="cell active" aria-label="Дума 9, буква 1">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 9, буква 2">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 9, буква 3">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 9, буква 4">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 9, буква 5">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 9, буква 6">
+                    <input type="text" maxlength="1" class="cell" aria-label="Дума 9, буква 7">
+                </div>
             </div>
-    
+
+            <div class="clues-text">
+                <h2 class="clue-header">Вертикално:</h2>
+                <p class="clue-body">
+                    1. Най-простият алкан.<br>
+                    2. Природни полимери, изградени от алфа-аминокиселини.<br>
+                    3. Общото наименование на солите на висшите мастни киселини.<br>
+                    4. Съединение на елемент с кислород.<br>
+                    5. Процес на свързване на мономери в макромолекула.<br>
+                    6. Органични съединения, съдържащи група -OH.<br>
+                    7. Продукт на взаимодействието между алкохол и киселина.<br>
+                    8. Тривалентен алкохол, част от всички естествени мазнини.<br>
+                    9. Първият елемент от химичната таблица.
+                </p>
+
+                <div class="check-container">
+                    <button type="button" id="check-button" class="check-btn">Провери отговорите</button>
+                    <button type="button" id="reveal-button" class="reveal-btn" hidden>Виж отговорите</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
-
-
-<div id="game-modal" class="modal">
+<div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
     <div class="modal-content">
-        <h2 id="modal-title">Край на играта!</h2>
-        <p id="modal-message"></p>
+        <h2 id="info-title">Правила: Кръстословица</h2>
+        <p class="info-text">Попълни вертикалните думи на кирилица според описанията от 1 до 9. В светлосините клетки се образува ключовата дума по хоризонтала. След втората проверка ще се появи бутон „Виж отговорите“.</p>
         <div class="modal-buttons">
-            <button onclick="location.reload()" class="modal-btn repeat-btn">Опитай пак</button>
+            <button type="button" id="close-info-btn" class="modal-btn repeat-btn">Разбрах</button>
+        </div>
+    </div>
+</div>
+
+<div id="game-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+        <h2 id="modal-title">Браво!</h2>
+        <p id="modal-message">Реши правилно цялата кръстословица и откри ключовата дума: МЕНДЕЛЕЕВ.</p>
+        <div class="modal-buttons">
+            <button type="button" id="replay-btn" class="modal-btn repeat-btn">Опитай пак</button>
             <a href="index.html" class="modal-btn home-btn">Друга игра</a>
         </div>
     </div>
