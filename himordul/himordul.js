@@ -1,28 +1,55 @@
-const wordList = ["АРГОН", "АРСЕН", "АСТАТ", "БАРИЙ", "БЕРИЛ", "БОРАТ", "БРОМИ", "БУТАН", "ВАНАД", "ГАЛИЙ", 
-  "ГЕЛИЙ", "ДЕКАН", "ЕТАНО", "ЕТЕРИ", "ИНДИЙ", "ИТРИЙ", "КАЛАЙ", "КАЛИЙ", "КЕТОН", "КЮРИЙ", 
-  "ЛИТИЙ", "НИКЕЛ", "ОСМИЙ", "РАДИЙ", "РАДОН", "РОДИЙ", "СЕЛЕН", "ТАЛИЙ", "ТИТАН", "ТОРИЙ", 
-  "ТУЛИЙ", "ЦЕЗИЙ", "ЦЕРИЙ", "ОКСИД", "ЙОНЕН", "БАЗЕН", "ГАЗОВ", "МЕТАЛ", "АКТИВ", "ТЕЧЕН", 
-  "УТАЙК", "ФИЛТР", "ФУНИЯ", "БЮРЕТ", "ЕМАЙЛ", "ЛАЗЕР", "ОЗОНА", "ПИРИТ", "ГИПСА", "АХАТА", 
-  "НЕОНА", "БОРЕН", "ЙОДНА", "ВОДЕН", "ПАРЕН", "КВАРЦ", "ХАЛИТ", "СПЛАВ", "СПИРТ", "МОЛАР", 
-  "ТОПЪЛ", "СУХИЯ", "ЧИСТА", "ХИРАЛ", "МОЛЕН", "КИСЕЛ", "СУЛФО", "НИТРО", "ХИДРО", "ЕСТЕР", 
-  "АМИНО", "ТИОЛО", "ПИРОЛ", "ФУРАН", "ЕНОЛИ", "ТИТРА", "МАГМА", "ОПАЛА", "КУПРИ", "РУБИН", 
-  "ФЛУОР", "СЯРАТ", "УРАНА", "КОЛБА", "ТИГЕЛ", "ПИПЕТ", "МЕНЗУ", "АМИДИ", "ПЕПТИ", "ЛИПИД", 
-  "ХИТИН", "АЦЕТО", "ФЕНОЛ", "АНИЛИ", "КСИЛЕ", "ТОЛУЕ", "БЕНЗЕ", "ГЛИКО", "ГЛЮКО", "АЛКАН", 
+const rawWordList = [
+  "АРГОН", "АРСЕН", "АСТАТ", "БАРИЙ", "БЕРИЛ", "БОРАТ", "БРОМИ", "БУТАН", "ВАНАД", "ГАЛИЙ",
+  "ГЕЛИЙ", "ДЕКАН", "ЕТАНО", "ЕТЕРИ", "ИНДИЙ", "ИТРИЙ", "КАЛАЙ", "КАЛИЙ", "КЕТОН", "КЮРИЙ",
+  "ЛИТИЙ", "НИКЕЛ", "ОСМИЙ", "РАДИЙ", "РАДОН", "РОДИЙ", "СЕЛЕН", "ТАЛИЙ", "ТИТАН", "ТОРИЙ",
+  "ТУЛИЙ", "ЦЕЗИЙ", "ЦЕРИЙ", "ОКСИД", "ЙОНЕН", "БАЗЕН", "ГАЗОВ", "МЕТАЛ", "АКТИВ", "ТЕЧЕН",
+  "ФИЛТР", "ФУНИЯ", "БЮРЕТ", "ЕМАЙЛ", "ЛАЗЕР", "ОЗОНА", "ПИРИТ", "ГИПСА", "АХАТА",
+  "НЕОНА", "БОРЕН", "ЙОДНА", "ВОДЕН", "ПАРЕН", "КВАРЦ", "ХАЛИТ", "СПЛАВ", "СПИРТ", "МОЛАР",
+  "ТОПЪЛ", "СУХИЯ", "ЧИСТА", "ХИРАЛ", "МОЛЕН", "КИСЕЛ", "СУЛФО", "НИТРО", "ХИДРО", "ЕСТЕР",
+  "АМИНО", "ТИОЛО", "ПИРОЛ", "ФУРАН", "ЕНОЛИ", "ТИТРА", "МАГМА", "ОПАЛА", "КУПРИ", "РУБИН",
+  "ФЛУОР", "СЯРАТ", "УРАНА", "КОЛБА", "ТИГЕЛ", "ПИПЕТ", "АМИДИ", "ПЕПТИ", "ЛИПИД",
+  "ХИТИН", "АЦЕТО", "ФЕНОЛ", "АНИЛИ", "КСИЛЕ", "ТОЛУЕ", "БЕНЗЕ", "ГЛИКО", "ГЛЮКО", "АЛКАН",
   "АЛКЕН", "АЛКИН", "ДИОНИ", "ФОСФО", "БРОМА", "МЕДТА", "ЦИНКА", "ХЛОРА", "ЖЕЛЯЗ", "ЗЛАТО",
-  "ОЛОВО", "ПЛАТИ", "СИЛИЦ", "МАНГА", "КОБАЛ", "МЕДЕН", "БОРНИ", "ЙОДЕН", "АРЕНА", "СОЛЕН",
-  "АЛУМИ", "ФОСФО", "ОКИСЛ", "РЕДУЦ", "КРИПТ", "КСЕНО", "РАДИО", "АЛКАЛ", "СЯРАТА", "АТОМА",];
+  "ОЛОВО", "ПЛАТИ", "МАНГА", "КОБАЛ", "МЕДЕН", "БОРНИ", "ЙОДЕН", "АРЕНА", "СОЛЕН",
+  "АЛУМИ", "ОКИСЛ", "РЕДУЦ", "КРИПТ", "КСЕНО", "РАДИО", "АЛКАЛ", "АТОМА", "ХИМИЯ", 
+
+  // Нови 5-буквени химични думи
+  "АНОДИ", "КАТОД", "РЕДОК", "АМИНИ", "ЕНОЛА", "ХЕЛАТ", "СОЛИД", "ФАЗАТ", "ДИОЛА", "ТРИОЛ",
+  "НИТРА", "ХЛОРИ", "СУЛФА", "КАРБО", "ЦИКЛО", "ПОЛИМ", "МОНОМ", "КАТАЛ", "ИНХИБ", "ЕТАНА",
+  "МЕТАН", "ПРОПА", "ХЕКСА", "ХЕПТА", "ОКТАН", "НОНАН", "ЕТИЛЕ", "АЦЕТИ", "ФЕНОЛ", "ЕСТРИ",
+  "АТОМИ", "ЙОНИТ", "СИЛИЦ", "ТИТАН", "ХРОМИ", "БРОМИ", "ФЛУОР", "ОЗОНИ", "ПАРАФ", "БИТУМ"
+];
+
+// Keep strictly 5-letter uppercase Cyrillic words
+const wordList = Array.from(
+  new Set(
+    rawWordList
+      .map((w) => w.trim().toUpperCase())
+      .filter((w) => /^[А-Я]{5}$/.test(w))
+  )
+);
+
 const alphabet = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯ".split("");
 
-let targetWord = wordList[Math.floor(Math.random() * wordList.length)].toUpperCase();
+let targetWord = "";
 let currentRow = 0;
 let currentTile = 0;
 let gameOver = false;
+let isEvaluating = false;
 
 const board = document.getElementById('board');
 const keyboard = document.getElementById('keyboard');
 const messageArea = document.getElementById('message-container');
 
 function initGame() {
+    targetWord = wordList[Math.floor(Math.random() * wordList.length)];
+    currentRow = 0;
+    currentTile = 0;
+    gameOver = false;
+    isEvaluating = false;
+    messageArea.textContent = "";
+    document.getElementById('game-modal').classList.remove('open');
+
     board.innerHTML = "";
     for (let i = 0; i < 6; i++) {
         const row = document.createElement('div');
@@ -30,7 +57,6 @@ function initGame() {
         for (let j = 0; j < 5; j++) {
             const tile = document.createElement('div');
             tile.className = 'tile';
-            tile.id = `tile-${currentRow + i}-${j}`; // Корекция на ID-тата за по-лесно управление
             tile.id = `tile-${i}-${j}`;
             row.appendChild(tile);
         }
@@ -38,12 +64,13 @@ function initGame() {
     }
 
     keyboard.innerHTML = "";
-    alphabet.forEach(letter => {
+    alphabet.forEach((letter) => {
         const btn = document.createElement('button');
-        btn.innerText = letter;
+        btn.type = 'button';
+        btn.textContent = letter;
         btn.className = 'key';
         btn.id = `key-${letter}`;
-        btn.onclick = () => handleInput(letter);
+        btn.addEventListener('click', () => handleInput(letter));
         keyboard.appendChild(btn);
     });
 
@@ -53,20 +80,21 @@ function initGame() {
 
 function addSpecialKey(label, action) {
     const btn = document.createElement('button');
-    btn.innerText = label;
+    btn.type = 'button';
+    btn.textContent = label;
     btn.className = 'key wide';
-    btn.onclick = () => handleInput(action.toUpperCase());
+    btn.addEventListener('click', () => handleInput(action.toUpperCase()));
     keyboard.appendChild(btn);
 }
 
 function handleInput(key) {
-    if (gameOver) return;
+    if (gameOver || isEvaluating) return;
 
     if (key === 'BACKSPACE') {
         if (currentTile > 0) {
             currentTile--;
             const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
-            tile.innerText = "";
+            tile.textContent = "";
             tile.classList.remove('pop');
         }
     } else if (key === 'ENTER') {
@@ -74,51 +102,51 @@ function handleInput(key) {
         else showMessage("Твърде малко букви!");
     } else if (currentTile < 5 && alphabet.includes(key)) {
         const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
-        tile.innerText = key;
+        tile.textContent = key;
         tile.classList.add('pop');
         currentTile++;
     }
 }
 
 async function checkRow() {
+    isEvaluating = true;
     let guess = "";
     const tiles = [];
+
     for (let i = 0; i < 5; i++) {
         const tile = document.getElementById(`tile-${currentRow}-${i}`);
         tiles.push(tile);
-        guess += tile.innerText;
+        guess += tile.textContent;
     }
 
     if (!wordList.includes(guess)) {
-        showMessage("Няма такава дума!");
-        const row = document.getElementsByClassName('row')[currentRow];
-        row.style.animation = "shake 0.5s";
-        setTimeout(() => row.style.animation = "", 500);
+        showMessage("Няма такава дума в списъка!");
+        const row = board.children[currentRow];
+        row.classList.remove('shake');
+        void row.offsetWidth;
+        row.classList.add('shake');
+        isEvaluating = false;
         return;
     }
 
-    // ЛОГИКА ЗА ПРАВИЛНО ОЦВЕТЯВАНЕ (Wordle Algorithm)
     const targetLetters = targetWord.split("");
     const guessLetters = guess.split("");
-    const statuses = Array(5).fill("absent"); // По подразбиране всички са сиви
+    const statuses = Array(5).fill("absent");
 
-    // 1. Първо минаваме за ЗЕЛЕНИТЕ (правилно място)
     guessLetters.forEach((letter, i) => {
         if (letter === targetLetters[i]) {
             statuses[i] = "correct";
-            targetLetters[i] = null; // Маркираме буквата като "използвана"
+            targetLetters[i] = null;
         }
     });
 
-    // 2. Второ минаваме за ЖЪЛТИТЕ (има я, но на друго място)
     guessLetters.forEach((letter, i) => {
         if (statuses[i] !== "correct" && targetLetters.includes(letter)) {
             statuses[i] = "present";
-            targetLetters[targetLetters.indexOf(letter)] = null; // Маркираме като използвана
+            targetLetters[targetLetters.indexOf(letter)] = null;
         }
     });
 
-    // 3. Анимиране и оцветяване
     for (let i = 0; i < 5; i++) {
         const tile = tiles[i];
         const letter = guessLetters[i];
@@ -126,29 +154,33 @@ async function checkRow() {
         const keyBtn = document.getElementById(`key-${letter}`);
 
         tile.classList.add('flip');
-        await new Promise(r => setTimeout(r, 250));
-
+        await new Promise((r) => setTimeout(r, 220));
         tile.classList.add(status);
-        
-        // Обновяване на клавиатурата (само ако не е вече зелена)
+
         if (keyBtn) {
             if (status === "correct") {
                 keyBtn.className = 'key correct';
             } else if (status === "present" && !keyBtn.classList.contains('correct')) {
                 keyBtn.className = 'key present';
-            } else if (status === "absent" && !keyBtn.classList.contains('correct') && !keyBtn.classList.contains('present')) {
+            } else if (
+                status === "absent" &&
+                !keyBtn.classList.contains('correct') &&
+                !keyBtn.classList.contains('present')
+            ) {
                 keyBtn.className = 'key absent';
             }
         }
-        await new Promise(r => setTimeout(r, 100));
+        await new Promise((r) => setTimeout(r, 90));
     }
+
+    isEvaluating = false;
 
     if (guess === targetWord) {
         gameOver = true;
-        setTimeout(() => showEndGameModal(true), 500);
+        setTimeout(() => showEndGameModal(true), 400);
     } else if (currentRow === 5) {
         gameOver = true;
-        setTimeout(() => showEndGameModal(false), 500);
+        setTimeout(() => showEndGameModal(false), 400);
     } else {
         currentRow++;
         currentTile = 0;
@@ -160,26 +192,48 @@ function showEndGameModal(won) {
     const title = document.getElementById('modal-title');
     const message = document.getElementById('modal-message');
 
-    modal.style.display = 'flex';
+    modal.classList.add('open');
     if (won) {
-        title.innerText = "ПОБЕДА! 🎉";
-        message.innerText = `Браво! Познахте думата: ${targetWord}`;
+        title.textContent = "ПОБЕДА!";
+        message.textContent = `Познахте думата: ${targetWord}`;
     } else {
-        title.innerText = "ГРЕШКА! ❌";
-        message.innerText = `Свършихте опитите. Думата беше: ${targetWord}`;
+        title.textContent = "КРАЙ НА ИГРАТА!";
+        message.textContent = `Свършихте опитите. Думата беше: ${targetWord}`;
     }
 }
 
+let msgTimeout;
 function showMessage(msg) {
-    messageArea.innerText = msg;
-    setTimeout(() => messageArea.innerText = "", 3000);
+    messageArea.textContent = msg;
+    clearTimeout(msgTimeout);
+    msgTimeout = setTimeout(() => {
+        messageArea.textContent = "";
+    }, 2800);
 }
 
 document.addEventListener('keydown', (e) => {
+    const infoModal = document.getElementById('info-modal');
+    if (infoModal.classList.contains('open')) {
+        if (e.key === 'Escape') infoModal.classList.remove('open');
+        return;
+    }
+
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const key = e.key.toUpperCase();
     if (key === 'ENTER' || key === 'BACKSPACE' || alphabet.includes(key)) {
+        e.preventDefault();
         handleInput(key);
     }
 });
+
+document.getElementById('info-btn').addEventListener('click', () => {
+    document.getElementById('info-modal').classList.add('open');
+});
+
+document.getElementById('close-info-btn').addEventListener('click', () => {
+    document.getElementById('info-modal').classList.remove('open');
+});
+
+document.getElementById('replay-btn').addEventListener('click', initGame);
 
 initGame();
