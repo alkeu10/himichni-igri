@@ -81,16 +81,9 @@ body {
 
 .game-title {
     color: var(--text-color);
-    font-size: clamp(24px, 3.2vw, 36px);
+    font-size: clamp(20px, 2.5vw, 34px);
     text-align: center;
-    word-wrap: break-word;
-}
-
-.svg-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    white-space: nowrap;
 }
 
 .svg-container img,
@@ -98,6 +91,12 @@ body {
     width: 100%;
     max-width: 260px;
     height: auto;
+}
+
+/* Larger max-width for the middle (crossword) picture */
+.game-card.crossword .svg-container img,
+.game-card.crossword .svg-container svg {
+    max-width: 360px;
 }
 
 .game-desc {
